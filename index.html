@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>តេស្តវាយអក្សរខ្មែរ | Khmer Typing Test</title>
+    <title>Khmer Typing Test</title>
     <meta name="description"
         content="Free Khmer typing speed test. Measure your WPM, CPM and accuracy while typing Khmer Unicode.">
     <meta name="theme-color" content="#dde2dd">
@@ -491,6 +491,207 @@
             text-align: right
         }
 
+        /* keyboard guide */
+        .btn[aria-pressed="true"] {
+            border-color: var(--accent)
+        }
+
+        [data-f="p"] {
+            --fc: #b5534a
+        }
+
+        [data-f="r"] {
+            --fc: #c08a2e
+        }
+
+        [data-f="m"] {
+            --fc: #4f8f5f
+        }
+
+        [data-f="i"] {
+            --fc: #3f63b8
+        }
+
+        [data-f="t"] {
+            --fc: #7a8580
+        }
+
+        .kb {
+            margin-top: 16px
+        }
+
+        .kbhint {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 48px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--faint)
+        }
+
+        .kbhint b {
+            color: var(--ink);
+            font-weight: 600
+        }
+
+        .kbglyph {
+            display: inline-grid;
+            place-items: center;
+            min-width: 44px;
+            min-height: 44px;
+            padding: 0 10px;
+            border-radius: var(--r);
+            background: var(--accent);
+            color: var(--accent-ink);
+            font-family: var(--typeface);
+            font-size: 24px;
+            line-height: 1.7
+        }
+
+        .kbrows {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            user-select: none;
+            -webkit-user-select: none
+        }
+
+        .kbrow {
+            display: flex;
+            gap: 5px
+        }
+
+        .key {
+            position: relative;
+            height: 54px;
+            min-width: 0;
+            border: 1px solid var(--line);
+            border-bottom: 3px solid var(--fc, var(--line));
+            border-radius: 6px;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--typeface);
+            transition: background .06s;
+        }
+
+        .key .un {
+            position: absolute;
+            left: 50%;
+            bottom: 4px;
+            transform: translateX(-50%);
+            font-size: 20px;
+            line-height: 1.35;
+            white-space: nowrap
+        }
+
+        .key .sh {
+            position: absolute;
+            right: 6px;
+            top: 2px;
+            font-size: 13px;
+            line-height: 1.3;
+            color: var(--faint)
+        }
+
+        .key .lat {
+            position: absolute;
+            left: 6px;
+            top: 3px;
+            font-family: var(--ui);
+            font-size: 10px;
+            line-height: 1.3;
+            color: var(--faint)
+        }
+
+        .key.en .sh {
+            right: auto;
+            left: 7px
+        }
+
+        .key.en .un {
+            left: 7px;
+            transform: none;
+            font-family: var(--ui);
+            font-size: 17px
+        }
+
+        .key.en.letter .un {
+            left: 50%;
+            top: 50%;
+            bottom: auto;
+            transform: translate(-50%, -50%)
+        }
+
+        .key.mod {
+            display: grid;
+            place-items: center;
+            font-family: var(--ui);
+            font-size: 12px;
+            color: var(--faint)
+        }
+
+        .key.home::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 4px;
+            width: 12px;
+            height: 2px;
+            margin-left: -6px;
+            border-radius: 1px;
+            background: var(--faint)
+        }
+
+        .key.down {
+            background: var(--accent-soft);
+            transform: translateY(1px)
+        }
+
+        .key.next {
+            background: var(--accent);
+            border-color: var(--accent);
+            border-bottom-color: var(--accent);
+            color: var(--accent-ink)
+        }
+
+        .key.next .sh,
+        .key.next .lat {
+            color: inherit;
+            opacity: .85
+        }
+
+        .key.next.home::after {
+            background: var(--accent-ink)
+        }
+
+        .kbleg {
+            display: flex;
+            gap: 6px 14px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--faint)
+        }
+
+        .kbleg i {
+            display: inline-block;
+            width: 14px;
+            height: 3px;
+            margin-right: 5px;
+            vertical-align: middle;
+            border-radius: 2px;
+            background: var(--fc)
+        }
+
+        @media (max-width:760px) {
+
+            .kb,
+            #btnKb {
+                display: none
+            }
+        }
+
         /* results */
         .res {
             display: grid;
@@ -758,10 +959,23 @@
                 <textarea id="input" class="field" lang="km" rows="2" placeholder="វាយនៅទីនេះ... (Type here)"
                     autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
 
+                <div class="kb" id="kb">
+                    <div class="kbhint" id="kbHint" aria-hidden="true"></div>
+                    <div class="kbrows" id="kbRows" aria-hidden="true"></div>
+                    <div class="kbleg" lang="en" aria-hidden="true">
+                        <span><i data-f="p"></i>pinky</span><span><i data-f="r"></i>ring</span><span><i
+                                data-f="m"></i>middle</span><span><i data-f="i"></i>index</span><span><i
+                                data-f="t"></i>thumb</span>
+                        <span id="kbNote"></span>
+                    </div>
+                </div>
+
                 <div class="bar">
                     <button class="btn" id="btnRestart" type="button">ចាប់ផ្តើមឡើងវិញ <span
                             lang="en">Restart</span></button>
                     <button class="btn" id="btnNew" type="button">អត្ថបទថ្មី <span lang="en">New text</span></button>
+                    <button class="btn" id="btnKb" type="button" aria-pressed="true">ក្តារចុច <span
+                            lang="en">Keyboard</span></button>
                     <div class="tip" id="tipKm"><b>ដូរក្តារចុចទៅភាសាខ្មែរ មុនចាប់ផ្តើម</b><br><span lang="en">Switch
                             your keyboard to Khmer first (Windows: Win + Space, macOS: Ctrl + Space). Esc gives new
                             text.</span></div>
@@ -871,7 +1085,7 @@
                     'នៅឆ្នាំ២០២៦ ប្រជាជនកម្ពុជាប្រើប្រាស់ទូរស័ព្ទស្មាតហ្វូនកាន់តែច្រើន ដើម្បីទំនាក់ទំនង រៀនសូត្រ និងធ្វើអាជីវកម្ម។',
                     'ប្រាសាទអង្គរវត្តត្រូវបានសាងសង់នៅសតវត្សរ៍ទី១២ ដោយព្រះបាទសូរ្យវរ្ម័នទី២។',
                     'ម៉ោងប្រាំពីរព្រឹក ខ្ញុំទៅសាលារៀនជាមួយមិត្តភក្តិ ហើយម៉ោងប្រាំមួយល្ងាចទើបត្រឡប់មកផ្ទះវិញ។',
-                    'អ្នកខ្លះចូលចិត្តលេងកីឡាបាល់ទាត់ ខណៈអ្នកខ្លះទៀតចូលចិត្តអានសៀវភៅ។',
+                    'អ្នកខ្លះចូលចិត្តលេងកីឡាបាល់ទាត់ ចំណែកអ្នកខ្លះទៀតចូលចិត្តអានសៀវភៅ។',
                     'សូមអរគុណចំពោះការគាំទ្ររបស់លោកអ្នក ដែលជួយយើងឆ្ពោះទៅរកជោគជ័យ។',
                     'សមាគមអាស៊ាន ត្រូវបានបង្កើតឡើងនៅឆ្នាំ១៩៦៧ ហើយកម្ពុជាបានចូលជាសមាជិកនៅឆ្នាំ១៩៩៩។',
                     'បច្ចេកវិទ្យាព័ត៌មាន និងអ៊ីនធឺណិតបានផ្លាស់ប្តូរជីវិតរស់នៅរបស់មនុស្សជាច្រើន។',
@@ -1013,6 +1227,7 @@
             };
             const cfg = {
                 lang: store.get('lang', 'km'),
+                kb: store.get('kb', true) !== false,
                 level: store.get('level', 'easy'),
                 duration: store.get('duration', 60),
                 size: store.get('size', window.innerWidth < 640 ? 24 : 30),
@@ -1106,6 +1321,7 @@
                     const want = Math.max(0, line - 1) * lh;
                     if (Math.abs(el.passage.scrollTop - want) > 1) el.passage.scrollTop = want;
                 }
+                updateKb(showCursor);
             }
 
             /* =====================================================================
@@ -1356,6 +1572,12 @@
                 $('tipEn').hidden = !en;
                 $('noteKm').hidden = en;
                 document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === cfg.lang)));
+                $('kb').hidden = !cfg.kb;
+                $('btnKb').setAttribute('aria-pressed', String(cfg.kb));
+                $('kbNote').textContent = en
+                    ? 'US QWERTY layout'
+                    : 'Khmer NiDA layout. Top right: with Shift. Corner letter: the English key.';
+                buildKeyboard();
                 document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === cfg.level)));
                 document.querySelectorAll('[data-time]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.time === cfg.duration)));
             }
@@ -1408,13 +1630,162 @@
                 else if (e.key === 'Enter' && run && run.finished && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); newTest(); }
             });
 
+            /* =====================================================================
+               11. On-screen keyboard guide
+               Khmer keys follow the NiDA standard layout published by Cambodia's NiDA
+               (the layout behind Windows "Khmer (NIDA)"). Each entry is [normal, with Shift];
+               an empty string means the key is left unlabelled.
+               ===================================================================== */
+            const KM_KEYS = {
+                Backquote: ['\u00AB', '\u00BB'], Digit1: ['\u17E1', '!'], Digit2: ['\u17E2', '\u17D7'], Digit3: ['\u17E3', '"'],
+                Digit4: ['\u17E4', '\u17DB'], Digit5: ['\u17E5', '%'], Digit6: ['\u17E6', '\u17CD'], Digit7: ['\u17E7', '\u17D0'],
+                Digit8: ['\u17E8', '\u17CF'], Digit9: ['\u17E9', '('], Digit0: ['\u17E0', ')'], Minus: ['\u17A5', '\u17CC'], Equal: ['\u17B2', '='],
+                KeyQ: ['\u1786', '\u1788'], KeyW: ['\u17B9', '\u17BA'], KeyE: ['\u17C1', '\u17C2'], KeyR: ['\u179A', '\u17AC'],
+                KeyT: ['\u178F', '\u1791'], KeyY: ['\u1799', '\u17BD'], KeyU: ['\u17BB', '\u17BC'], KeyI: ['\u17B7', '\u17B8'],
+                KeyO: ['\u17C4', '\u17C5'], KeyP: ['\u1795', '\u1797'], BracketLeft: ['\u17C0', '\u17BF'], BracketRight: ['\u17AA', '\u17A7'],
+                Backslash: ['\u17AE', '\u17AD'],
+                KeyA: ['\u17B6', ''], KeyS: ['\u179F', '\u17C3'], KeyD: ['\u178A', '\u178C'], KeyF: ['\u1790', '\u1792'],
+                KeyG: ['\u1784', '\u17A2'], KeyH: ['\u17A0', '\u17C7'], KeyJ: ['\u17D2', '\u1789'], KeyK: ['\u1780', '\u1782'],
+                KeyL: ['\u179B', '\u17A1'], Semicolon: ['\u17BE', ''], Quote: ['\u17CB', '\u17C9'],
+                KeyZ: ['\u178B', '\u178D'], KeyX: ['\u1781', '\u1783'], KeyC: ['\u1785', '\u1787'], KeyV: ['\u179C', ''],
+                KeyB: ['\u1794', '\u1796'], KeyN: ['\u1793', '\u178E'], KeyM: ['\u1798', '\u17C6'],
+                Comma: ['', ''], Period: ['\u17D4', '\u17D5'], Slash: ['\u17CA', '?']
+            };
+            const EN_SYMBOLS = {
+                Backquote: ['`', '~'], Digit1: ['1', '!'], Digit2: ['2', '@'], Digit3: ['3', '#'], Digit4: ['4', '$'], Digit5: ['5', '%'],
+                Digit6: ['6', '^'], Digit7: ['7', '&'], Digit8: ['8', '*'], Digit9: ['9', '('], Digit0: ['0', ')'], Minus: ['-', '_'], Equal: ['=', '+'],
+                BracketLeft: ['[', '{'], BracketRight: [']', '}'], Backslash: ['\\', '|'], Semicolon: [';', ':'], Quote: ["'", '"'],
+                Comma: [',', '<'], Period: ['.', '>'], Slash: ['/', '?']
+            };
+            const KB_ROWS = [
+                ['Backquote', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus', 'Equal', { c: 'Backspace', w: 2, m: 'Backspace' }],
+                [{ c: 'Tab', w: 1.5, m: 'Tab' }, 'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP', 'BracketLeft', 'BracketRight', { c: 'Backslash', w: 1.5 }],
+                [{ c: 'CapsLock', w: 1.75, m: 'Caps' }, 'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon', 'Quote', { c: 'Enter', w: 2.25, m: 'Enter' }],
+                [{ c: 'ShiftLeft', w: 2.25, m: 'Shift' }, 'KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma', 'Period', 'Slash', { c: 'ShiftRight', w: 2.75, m: 'Shift' }],
+                [{ w: 4.375, sp: true }, { c: 'Space', w: 6.25, m: 'Space' }, { w: 4.375, sp: true }]
+            ];
+            /* hand + finger: L/R/T = left/right/thumb, then p r m i t = pinky ring middle index thumb */
+            const FINGER = {
+                Backquote: 'Lp', Digit1: 'Lp', KeyQ: 'Lp', KeyA: 'Lp', KeyZ: 'Lp', Tab: 'Lp', CapsLock: 'Lp', ShiftLeft: 'Lp',
+                Digit2: 'Lr', KeyW: 'Lr', KeyS: 'Lr', KeyX: 'Lr',
+                Digit3: 'Lm', KeyE: 'Lm', KeyD: 'Lm', KeyC: 'Lm',
+                Digit4: 'Li', Digit5: 'Li', KeyR: 'Li', KeyT: 'Li', KeyF: 'Li', KeyG: 'Li', KeyV: 'Li', KeyB: 'Li',
+                Digit6: 'Ri', Digit7: 'Ri', KeyY: 'Ri', KeyU: 'Ri', KeyH: 'Ri', KeyJ: 'Ri', KeyN: 'Ri', KeyM: 'Ri',
+                Digit8: 'Rm', KeyI: 'Rm', KeyK: 'Rm', Comma: 'Rm',
+                Digit9: 'Rr', KeyO: 'Rr', KeyL: 'Rr', Period: 'Rr',
+                Digit0: 'Rp', Minus: 'Rp', Equal: 'Rp', KeyP: 'Rp', BracketLeft: 'Rp', BracketRight: 'Rp', Backslash: 'Rp',
+                Semicolon: 'Rp', Quote: 'Rp', Slash: 'Rp', Enter: 'Rp', Backspace: 'Rp', ShiftRight: 'Rp',
+                Space: 'Tt'
+            };
+            const FINGER_SIDE = { L: 'left ', R: 'right ', T: '' };
+            const FINGER_NAME = { p: 'pinky', r: 'ring', m: 'middle finger', i: 'index', t: 'thumb' };
+            const fingerName = code => {
+                const f = FINGER[code];
+                if (!f) return '';
+                const n = FINGER_SIDE[f[0]] + FINGER_NAME[f[1]];
+                return /finger|thumb/.test(n) ? n : n + ' finger';
+            };
+            const kbGlyph = ch => (isMark(ch.codePointAt(0)) ? '\u25CC' + ch : ch);   /* show combining marks on a dotted circle */
+            const latLabel = code => code.startsWith('Key') ? code.slice(3) : code.startsWith('Digit') ? code.slice(5) : EN_SYMBOLS[code][0];
+
+            let kbLang = null, kbKeys = {}, kbMap = {}, kbLit = [];
+
+            function buildKeyboard() {
+                if (kbLang === cfg.lang) return;
+                kbLang = cfg.lang; kbKeys = {}; kbMap = {}; kbLit = [];
+                const en = cfg.lang === 'en';
+                const rows = $('kbRows');
+                rows.textContent = '';
+                for (const row of KB_ROWS) {
+                    const r = document.createElement('div');
+                    r.className = 'kbrow';
+                    for (const t of row) {
+                        const d = typeof t === 'string' ? { c: t, w: 1 } : t;
+                        const k = document.createElement('div');
+                        k.style.flex = d.w + ' 1 0';
+                        if (d.sp) { r.appendChild(k); continue; }
+                        k.className = 'key' + (d.m ? ' mod' : '');
+                        k.dataset.code = d.c;
+                        if (FINGER[d.c]) k.dataset.f = FINGER[d.c][1];
+                        if (d.c === 'KeyF' || d.c === 'KeyJ') k.classList.add('home');
+                        if (d.m) {
+                            k.textContent = d.m;
+                        } else {
+                            const isLetter = d.c.startsWith('Key');
+                            const pair = en ? (isLetter ? [d.c.slice(3).toLowerCase(), d.c.slice(3)] : EN_SYMBOLS[d.c]) : KM_KEYS[d.c];
+                            const un = pair[0], sh = pair[1];
+                            if (en) k.classList.add('en');
+                            if (en && isLetter) {
+                                k.classList.add('letter');
+                                k.appendChild(Object.assign(document.createElement('span'), { className: 'un', textContent: sh }));
+                            } else {
+                                if (!en) k.appendChild(Object.assign(document.createElement('span'), { className: 'lat', textContent: isLetter ? d.c.slice(3) : latLabel(d.c) }));
+                                if (sh) k.appendChild(Object.assign(document.createElement('span'), { className: 'sh', textContent: en ? sh : kbGlyph(sh) }));
+                                if (un) k.appendChild(Object.assign(document.createElement('span'), { className: 'un', textContent: en ? un : kbGlyph(un) }));
+                            }
+                            if (un && !(un in kbMap)) kbMap[un] = { code: d.c, shift: false };
+                            if (en && isLetter) { if (!(sh in kbMap)) kbMap[sh] = { code: d.c, shift: true }; }
+                            else if (sh && !(sh in kbMap)) kbMap[sh] = { code: d.c, shift: true };
+                        }
+                        kbKeys[d.c] = k;
+                        r.appendChild(k);
+                    }
+                    rows.appendChild(r);
+                }
+                kbMap[' '] = { code: 'Space', shift: false };
+            }
+
+            function updateKb(show) {
+                kbLit.forEach(k => k.classList.remove('next'));
+                kbLit = [];
+                const hint = $('kbHint');
+                hint.textContent = '';
+                if (!show || !cfg.kb || !target.length) return;
+                const n = typed.length;
+                const ch = target[n];
+                let code = null, shift = false, glyph = '', text = '';
+                if (n > 0 && typed[n - 1] !== target[n - 1]) {
+                    code = 'Backspace'; glyph = '\u232B';
+                    text = 'Backspace to fix the last mistake (' + fingerName(code) + ')';
+                } else if (ch !== undefined && kbMap[ch]) {
+                    code = kbMap[ch].code; shift = kbMap[ch].shift;
+                    glyph = ch === ' ' ? '\u2423' : (cfg.lang === 'en' ? ch : kbGlyph(ch));
+                    if (code === 'Space') text = 'Space bar (thumb)';
+                    else if (shift) {
+                        const sc = FINGER[code][0] === 'R' ? 'ShiftLeft' : 'ShiftRight';
+                        text = 'Shift (' + fingerName(sc) + ') + ' + latLabel(code) + ' (' + fingerName(code) + ')';
+                    } else text = 'Key ' + latLabel(code) + ' (' + fingerName(code) + ')';
+                } else if (ch !== undefined) {
+                    glyph = cfg.lang === 'en' ? ch : kbGlyph(ch);
+                }
+                if (glyph) {
+                    const lab = document.createElement('b'); lab.textContent = 'បន្ទាប់ Next';
+                    const g = document.createElement('span'); g.className = 'kbglyph'; g.textContent = glyph;
+                    const t = document.createElement('span'); t.textContent = text; t.lang = 'en';
+                    hint.append(lab, g, t);
+                }
+                if (code && kbKeys[code]) { kbKeys[code].classList.add('next'); kbLit.push(kbKeys[code]); }
+                if (shift) {
+                    const sk = kbKeys[FINGER[code][0] === 'R' ? 'ShiftLeft' : 'ShiftRight'];
+                    if (sk) { sk.classList.add('next'); kbLit.push(sk); }
+                }
+            }
+
+            /* keys light up as they are pressed (uses the physical key position, so it works with any OS layout) */
+            el.input.addEventListener('keydown', e => { const k = kbKeys[e.code]; if (k) k.classList.add('down'); });
+            el.input.addEventListener('keyup', e => { const k = kbKeys[e.code]; if (k) k.classList.remove('down'); });
+            el.input.addEventListener('blur', () => Object.values(kbKeys).forEach(k => k.classList.remove('down')));
+            $('btnKb').addEventListener('click', () => {
+                cfg.kb = !cfg.kb; store.set('kb', cfg.kb); applySettings(); paint(!(run && run.finished)); focusInput();
+            });
+
             /* go */
             applySettings();
             renderHistory();
             newTest();
 
             /* tiny hook so the logic can be tested without a browser */
-            window.__kmtt = { canon, clusterRanges, getState: () => ({ target, typed, run, cfg }) };
+            window.__kmtt = { canon, clusterRanges, kbMap: () => kbMap, getState: () => ({ target, typed, run, cfg }) };
         })();
     </script>
 </body>
