@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="km" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>តេស្តវាយអក្សរខ្មែរ | Khmer Typing Test</title>
+    <meta name="description"
+        content="Free Khmer typing speed test. Measure your WPM, CPM and accuracy while typing Khmer Unicode.">
+    <meta name="theme-color" content="#dde2dd">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Hanuman:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&family=Moul&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script>
+        /* apply saved / system theme before first paint */
+        try {
+            var t = JSON.parse(localStorage.getItem('kmtt.theme'));
+            if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', t);
+        } catch (e) { }
+    </script>
+    <style>
+        :root {
+            --bg: #dde2dd;
+            /* celadon-grey stone */
+            --slab: #eef1ec;
+            /* dressed limestone */
+            --ink: #162024;
+            --faint: #72807a;
+            /* engraved, not yet typed */
+            --line: #c0c9c1;
+            --accent: #0a2f9e;
+            /* flag blue */
+            --accent-ink: #ffffff;
+            --accent-soft: rgba(10, 47, 158, .12);
+            --gold: #8a5f00;
+            --bad: #b3301f;
+            /* laterite */
+            --bad-soft: rgba(179, 48, 31, .14);
+            --good: #1d7a4a;
+            --relief: 0 1px 0 rgba(255, 255, 255, .75);
+            --fs: 30px;
+            --lh: 2.15;
+            --ui: 'Instrument Sans', 'Noto Sans Khmer', 'Khmer UI', 'Leelawadee UI', system-ui, sans-serif;
+            --title: 'Moul', 'Noto Sans Khmer', 'Khmer UI', serif;
+            --typeface: 'Noto Sans Khmer', 'Khmer UI', 'Leelawadee UI', sans-serif;
+            --r: 10px;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f1416;
+            --slab: #171e21;
+            --ink: #eceee6;
+            --faint: #6f817f;
+            --line: #2a3538;
+            --accent: #e0b04a;
+            /* gold leaf */
+            --accent-ink: #17130a;
+            --accent-soft: rgba(224, 176, 74, .16);
+            --gold: #e0b04a;
+            --bad: #ff8a73;
+            --bad-soft: rgba(255, 138, 115, .16);
+            --good: #6fdba5;
+            --relief: 0 -1px 0 rgba(0, 0, 0, .65);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--ui);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        button,
+        select,
+        textarea {
+            font: inherit;
+            color: inherit
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px
+        }
+
+        .sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap
+        }
+
+        .flag {
+            height: 5px;
+            background: linear-gradient(90deg, #032ea1 0 22%, #e00025 22% 78%, #032ea1 78%)
+        }
+
+        .wrap {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 22px 18px 56px
+        }
+
+        /* header */
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 22px
+        }
+
+        h1 {
+            margin: 0;
+            font-family: var(--title);
+            font-weight: 400;
+            font-size: clamp(20px, 3.4vw, 28px);
+            line-height: 1.9;
+            letter-spacing: 0
+        }
+
+        .sub {
+            margin: 0;
+            color: var(--faint);
+            font-size: 14px;
+            font-weight: 500
+        }
+
+        .tools {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .tools select,
+        .tools button {
+            background: var(--slab);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            height: 38px;
+            padding: 0 12px;
+            cursor: pointer;
+            line-height: 1.2;
+        }
+
+        .tools button.icon {
+            width: 38px;
+            padding: 0;
+            display: grid;
+            place-items: center
+        }
+
+        .tools button:hover,
+        .tools select:hover {
+            border-color: var(--faint)
+        }
+
+        .tools svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .sun {
+            display: none
+        }
+
+        [data-theme="dark"] .sun {
+            display: block
+        }
+
+        [data-theme="dark"] .moon {
+            display: none
+        }
+
+        /* option row */
+        .opts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 28px;
+            align-items: center;
+            margin-bottom: 14px
+        }
+
+        .grp {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .lbl {
+            font-size: 14px;
+            color: var(--faint);
+            font-weight: 500
+        }
+
+        .lbl b {
+            color: var(--ink);
+            font-weight: 600
+        }
+
+        .seg {
+            display: inline-flex;
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            overflow: hidden;
+            background: var(--slab)
+        }
+
+        .seg button {
+            border: 0;
+            background: transparent;
+            padding: 6px 14px;
+            cursor: pointer;
+            line-height: 1.7;
+            color: var(--faint);
+            font-size: 15px;
+            border-right: 1px solid var(--line);
+        }
+
+        .seg button:last-child {
+            border-right: 0
+        }
+
+        .seg button:hover {
+            color: var(--ink)
+        }
+
+        .seg button[aria-pressed="true"] {
+            background: var(--accent);
+            color: var(--accent-ink);
+            font-weight: 600
+        }
+
+        .seg i {
+            font-style: normal;
+            font-size: 12px;
+            opacity: .8;
+            margin-left: 6px
+        }
+
+        .best {
+            margin-left: auto;
+            font-size: 14px;
+            color: var(--faint)
+        }
+
+        .best b {
+            color: var(--ink);
+            font-weight: 600
+        }
+
+        /* the slab */
+        .slab {
+            background: var(--slab);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 20px 22px 22px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+        }
+
+        .meter {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap
+        }
+
+        .clock {
+            display: flex;
+            align-items: baseline;
+            gap: 10px
+        }
+
+        .clock .num {
+            font-size: 56px;
+            line-height: 1;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: var(--gold);
+            min-width: 2ch
+        }
+
+        .clock .u {
+            font-size: 14px;
+            color: var(--faint)
+        }
+
+        .live {
+            display: flex;
+            gap: 26px;
+            flex-wrap: wrap
+        }
+
+        .live div {
+            text-align: right
+        }
+
+        .live .v {
+            display: block;
+            font-size: 26px;
+            font-weight: 600;
+            line-height: 1.2;
+            font-variant-numeric: tabular-nums
+        }
+
+        .live .k {
+            display: block;
+            font-size: 13px;
+            color: var(--faint)
+        }
+
+        .track {
+            height: 3px;
+            background: var(--line);
+            margin: 14px 0 16px;
+            border-radius: 2px;
+            overflow: hidden
+        }
+
+        .track i {
+            display: block;
+            height: 100%;
+            width: 100%;
+            background: var(--gold);
+            transform-origin: left center
+        }
+
+        .pwrap {
+            position: relative
+        }
+
+        .passage {
+            position: relative;
+            overflow: hidden;
+            cursor: text;
+            user-select: none;
+            -webkit-user-select: none;
+            font-family: var(--typeface);
+            font-size: var(--fs);
+            line-height: var(--lh);
+            height: calc(var(--fs) * var(--lh) * 3);
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            transition: filter .15s, opacity .15s;
+        }
+
+        .c {
+            color: var(--faint);
+            text-shadow: var(--relief)
+        }
+
+        .c.ok {
+            color: var(--ink);
+            text-shadow: none
+        }
+
+        .c.bad {
+            color: var(--bad);
+            background: var(--bad-soft);
+            text-shadow: none;
+            border-radius: 3px
+        }
+
+        .c.cur {
+            background: var(--accent-soft);
+            border-radius: 3px;
+            box-shadow: 0 3px 0 var(--accent)
+        }
+
+        .pwrap.off .passage {
+            filter: blur(5px);
+            opacity: .55
+        }
+
+        .pwrap .veil {
+            display: none;
+            position: absolute;
+            inset: 0;
+            place-items: center;
+            text-align: center;
+            cursor: text;
+            font-weight: 600
+        }
+
+        .pwrap.off .veil {
+            display: grid
+        }
+
+        .veil span {
+            display: block;
+            font-weight: 400;
+            font-size: 14px;
+            color: var(--faint)
+        }
+
+        .field {
+            display: block;
+            width: 100%;
+            margin-top: 14px;
+            height: 4.1em;
+            resize: none;
+            font-family: var(--typeface);
+            font-size: 20px;
+            line-height: 1.85;
+            padding: 8px 14px;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            color: var(--ink);
+        }
+
+        .field:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft)
+        }
+
+        .field[readonly] {
+            opacity: .6
+        }
+
+        .bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 16px
+        }
+
+        .btn {
+            border: 1px solid var(--line);
+            background: transparent;
+            border-radius: var(--r);
+            padding: 7px 16px;
+            cursor: pointer;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            border-color: var(--faint)
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--accent-ink);
+            font-weight: 600
+        }
+
+        .btn.primary:hover {
+            filter: brightness(1.08)
+        }
+
+        .tip {
+            margin-left: auto;
+            font-size: 13px;
+            color: var(--faint);
+            max-width: 44ch;
+            text-align: right
+        }
+
+        /* results */
+        .res {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+            gap: 28px 44px;
+            align-items: center
+        }
+
+        .hero .big {
+            font-size: clamp(84px, 17vw, 150px);
+            font-weight: 700;
+            line-height: .95;
+            font-variant-numeric: tabular-nums;
+            color: var(--gold)
+        }
+
+        .hero .unit {
+            font-size: 18px;
+            color: var(--faint);
+            margin-left: 6px
+        }
+
+        .hero .rank {
+            margin: 12px 0 0;
+            font-size: 22px;
+            font-weight: 600
+        }
+
+        .hero .rank span {
+            font-weight: 400;
+            font-size: 15px;
+            color: var(--faint);
+            margin-left: 8px
+        }
+
+        .new {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 2px 12px;
+            border-radius: 999px;
+            background: var(--good);
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px
+        }
+
+        [data-theme="dark"] .new {
+            color: #06150d
+        }
+
+        dl.facts {
+            margin: 0
+        }
+
+        dl.facts div {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        dl.facts div:first-child {
+            border-top: 1px solid var(--line)
+        }
+
+        dl.facts dt {
+            color: var(--faint);
+            font-size: 15px
+        }
+
+        dl.facts dd {
+            margin: 0;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums
+        }
+
+        .res .bar {
+            grid-column: 1/-1;
+            margin-top: 4px
+        }
+
+        /* history & footer */
+        details.hist {
+            margin-top: 22px
+        }
+
+        details.hist summary {
+            cursor: pointer;
+            font-weight: 600;
+            padding: 6px 0
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 8px
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 7px 8px;
+            border-bottom: 1px solid var(--line);
+            font-variant-numeric: tabular-nums
+        }
+
+        th {
+            color: var(--faint);
+            font-weight: 500
+        }
+
+        td.n,
+        th.n {
+            text-align: right
+        }
+
+        .empty {
+            color: var(--faint);
+            font-size: 14px;
+            margin: 8px 0
+        }
+
+        .note {
+            margin: 26px 0 0;
+            color: var(--faint);
+            font-size: 13px;
+            max-width: 78ch
+        }
+
+        .note p {
+            margin: 0 0 4px
+        }
+
+        @media (max-width:640px) {
+            :root {
+                --fs: 24px
+            }
+
+            .slab {
+                padding: 16px
+            }
+
+            .res {
+                grid-template-columns: 1fr
+            }
+
+            .tip {
+                margin-left: 0;
+                text-align: left
+            }
+
+            .best {
+                margin-left: 0;
+                width: 100%
+            }
+
+            .seg i {
+                display: none
+            }
+
+            .live {
+                gap: 18px
+            }
+
+            .clock .num {
+                font-size: 44px
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="flag" aria-hidden="true"></div>
+    <div class="wrap">
+
+        <header class="top">
+            <div>
+                <h1>តេស្តវាយអក្សរខ្មែរ</h1>
+                <p class="sub" lang="en">Khmer Typing Test</p>
+            </div>
+            <div class="tools">
+                <label><span class="sr">Typeface</span>
+                    <select id="fontSel">
+                        <option value="noto">Noto Sans Khmer</option>
+                        <option value="battambang">Battambang</option>
+                        <option value="hanuman">Hanuman</option>
+                    </select>
+                </label>
+                <button id="fsMinus" type="button" aria-label="Smaller text" title="Smaller text">A−</button>
+                <button id="fsPlus" type="button" aria-label="Larger text" title="Larger text">A+</button>
+                <button id="themeBtn" class="icon" type="button" aria-label="Switch light or dark theme"
+                    title="Light or dark">
+                    <svg class="moon" viewBox="0 0 24 24">
+                        <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" />
+                    </svg>
+                    <svg class="sun" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <section class="opts" aria-label="Test settings">
+            <div class="grp">
+                <span class="lbl"><b>កម្រិត</b> <span lang="en">Level</span></span>
+                <div class="seg" role="group" aria-label="Level">
+                    <button type="button" data-level="easy">ងាយ<i lang="en">Easy</i></button>
+                    <button type="button" data-level="medium">មធ្យម<i lang="en">Medium</i></button>
+                    <button type="button" data-level="hard">ពិបាក<i lang="en">Hard</i></button>
+                </div>
+            </div>
+            <div class="grp">
+                <span class="lbl"><b>រយៈពេល</b> <span lang="en">Seconds</span></span>
+                <div class="seg" role="group" aria-label="Duration in seconds">
+                    <button type="button" data-time="30">30</button>
+                    <button type="button" data-time="60">60</button>
+                    <button type="button" data-time="120">120</button>
+                </div>
+            </div>
+            <div class="best"><b>ល្អបំផុត</b> <span lang="en">Best</span> <b id="bestV">-</b></div>
+        </section>
+
+        <main class="slab">
+
+            <!-- TEST -->
+            <div id="test">
+                <div class="meter">
+                    <div class="clock">
+                        <span class="num" id="timeV">60</span>
+                        <span class="u"><b>វិនាទី</b> <span lang="en">sec</span></span>
+                    </div>
+                    <div class="live" aria-hidden="true">
+                        <div><span class="v" id="wpmV">0</span><span class="k"><b>ល្បឿន</b> WPM</span></div>
+                        <div><span class="v" id="cpmV">0</span><span class="k"><b>តួអក្សរ/នាទី</b> CPM</span></div>
+                        <div><span class="v" id="accV">100%</span><span class="k"><b>ភាពត្រឹមត្រូវ</b> <span
+                                    lang="en">Accuracy</span></span></div>
+                    </div>
+                </div>
+                <div class="track" aria-hidden="true"><i id="bar"></i></div>
+
+                <div class="pwrap off" id="pwrap">
+                    <div class="passage" id="passage" lang="km"></div>
+                    <div class="veil" id="veil">ចុចទីនេះ ដើម្បីចាប់ផ្តើមវាយ<span lang="en">Click here to start
+                            typing</span></div>
+                </div>
+
+                <label class="sr" for="input">Type the text shown above</label>
+                <textarea id="input" class="field" lang="km" rows="2" placeholder="វាយនៅទីនេះ... (Type here)"
+                    autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+
+                <div class="bar">
+                    <button class="btn" id="btnRestart" type="button">ចាប់ផ្តើមឡើងវិញ <span
+                            lang="en">Restart</span></button>
+                    <button class="btn" id="btnNew" type="button">អត្ថបទថ្មី <span lang="en">New text</span></button>
+                    <div class="tip"><b>ដូរក្តារចុចទៅភាសាខ្មែរ មុនចាប់ផ្តើម</b><br><span lang="en">Switch your keyboard
+                            to Khmer first (Windows: Win + Space, macOS: Ctrl + Space). Esc gives new text.</span></div>
+                </div>
+            </div>
+
+            <!-- RESULT -->
+            <div id="result" hidden>
+                <div class="res" role="status" aria-live="polite">
+                    <div class="hero">
+                        <div><span class="big" id="rWpm">0</span><span class="unit">WPM</span></div>
+                        <p class="rank" id="rRank"></p>
+                        <span class="new" id="rNew" hidden>កំណត់ត្រាថ្មី! <span lang="en">New record</span></span>
+                    </div>
+                    <dl class="facts">
+                        <div>
+                            <dt>ភាពត្រឹមត្រូវ <span lang="en">Accuracy</span></dt>
+                            <dd id="rAcc"></dd>
+                        </div>
+                        <div>
+                            <dt>តួអក្សរ/នាទី <span lang="en">CPM</span></dt>
+                            <dd id="rCpm"></dd>
+                        </div>
+                        <div>
+                            <dt>ល្បឿនដើម <span lang="en">Raw WPM</span></dt>
+                            <dd id="rRaw"></dd>
+                        </div>
+                        <div>
+                            <dt>តួអក្សរត្រូវ <span lang="en">Correct characters</span></dt>
+                            <dd id="rOk"></dd>
+                        </div>
+                        <div>
+                            <dt>តួអក្សរខុស <span lang="en">Wrong characters</span></dt>
+                            <dd id="rBad"></dd>
+                        </div>
+                        <div>
+                            <dt>កម្រិត និងរយៈពេល <span lang="en">Level and time</span></dt>
+                            <dd id="rMeta"></dd>
+                        </div>
+                    </dl>
+                    <div class="bar">
+                        <button class="btn primary" id="btnAgain" type="button">សាកម្តងទៀត <span lang="en">Try
+                                again</span></button>
+                        <button class="btn" id="btnCopy" type="button">ចម្លងលទ្ធផល <span lang="en">Copy
+                                result</span></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <details class="hist">
+            <summary>ប្រវត្តិ <span lang="en">History on this device</span></summary>
+            <div id="histBox"></div>
+        </details>
+
+        <div class="note">
+            <p>ភាសាខ្មែរមិនដកឃ្លារវាងពាក្យទេ ដូច្នេះ WPM គណនាដោយ ៥ តួអក្សរ = ១ ពាក្យ។</p>
+            <p lang="en">Khmer has no spaces between words, so WPM = (correct characters ÷ 5) ÷ minutes. CPM is correct
+                characters per minute. Accuracy counts every key you pressed, including ones you later fixed. Results
+                are saved only in this browser.</p>
+        </div>
+    </div>
+
+    <noscript>
+        <p style="padding:20px">This typing test needs JavaScript.</p>
+    </noscript>
+
+    <script>
+        (() => {
+            'use strict';
+
+            /* =====================================================================
+               1. Practice text
+               ===================================================================== */
+            const WORDS = `ខ្ញុំ អ្នក យើង គាត់ មិត្ត សាលា សៀវភៅ គ្រូ សិស្ស ផ្ទះ ទឹក បាយ ម្ហូប ស្រុក ភូមិ ទន្លេ ភ្នំ ព្រៃ ផ្កា ព្រះអាទិត្យ ព្រះច័ន្ទ ផ្កាយ មេឃ ភ្លៀង ខ្យល់ ដើមឈើ សត្វ ឆ្កែ ឆ្មា ត្រី មាន់ គោ ក្របី ដំរី រថយន្ត កុំព្យូទ័រ ទូរស័ព្ទ ការងារ សប្បាយ ស្រស់ស្អាត ថ្ងៃ យប់ ព្រឹក ល្ងាច អាហារ ក្រដាស កៅអី បន្ទប់ ទ្វារ ផ្លូវ ទីផ្សារ សុខភាព សន្តិភាព ការសិក្សា ចំណេះដឹង ក្តីស្រឡាញ់ កម្ពុជា ភ្នំពេញ សៀមរាប អង្គរវត្ត ភាសាខ្មែរ ប្រទេស ក្រុង ខេត្ត មាតុភូមិ ក្រហម ខៀវ លឿង បៃតង ភ្ញៀវ កម្លាំង សាមគ្គី អនាគត ជោគជ័យ`.split(/\s+/);
+
+            const SENTENCES = {
+                medium: [
+                    'ខ្ញុំស្រឡាញ់ប្រទេសកម្ពុជា ព្រោះជាមាតុភូមិរបស់ខ្ញុំ។',
+                    'រាជធានីភ្នំពេញជាទីក្រុងធំជាងគេនៅប្រទេសកម្ពុជា។',
+                    'ទន្លេមេគង្គហូរកាត់ប្រទេសកម្ពុជាពីខាងជើងទៅខាងត្បូង។',
+                    'ការហាត់ប្រាណរាល់ថ្ងៃគឺល្អសម្រាប់សុខភាព។',
+                    'សៀវភៅគឺជាមិត្តល្អរបស់មនុស្សគ្រប់គ្នា។',
+                    'ពេលព្រឹកខ្ញុំចូលចិត្តផឹកកាហ្វេក្តៅមួយកែវ។',
+                    'ថ្ងៃនេះអាកាសធាតុល្អណាស់ មេឃស្រឡះហើយមិនមានភ្លៀងទេ។',
+                    'សិស្សទាំងអស់កំពុងអង្គុយរៀននៅក្នុងថ្នាក់។',
+                    'យើងត្រូវចេះគោរពអ្នកដទៃ និងជួយគ្នាទៅវិញទៅមក។',
+                    'ក្មេងៗកំពុងលេងបាល់នៅមុខផ្ទះ។',
+                    'ម្តាយរបស់ខ្ញុំចម្អិនម្ហូបឆ្ងាញ់ណាស់។',
+                    'ឪពុករបស់ខ្ញុំធ្វើការនៅរោងចក្រ។',
+                    'សាមគ្គីគឺជាកម្លាំង។',
+                    'ការអប់រំជាគ្រឹះនៃការអភិវឌ្ឍ។',
+                    'សុខភាពល្អជាទ្រព្យដ៏មានតម្លៃបំផុត។',
+                    'ការវាយអក្សរបានលឿនត្រូវការហាត់រាល់ថ្ងៃ។',
+                    'ចូរខំប្រឹងរៀនសូត្រ ដើម្បីអនាគតដ៏ភ្លឺស្វាង។',
+                    'យើងរស់នៅក្នុងសម័យបច្ចេកវិទ្យាឌីជីថល។',
+                    'ផ្សារនៅជិតផ្ទះខ្ញុំលក់ផ្លែឈើស្រស់ៗ។',
+                    'ខ្ញុំទៅសាលារៀនជាមួយមិត្តភក្តិរាល់ព្រឹក។'
+                ],
+                hard: [
+                    'នៅឆ្នាំ២០២៦ ប្រជាជនកម្ពុជាប្រើប្រាស់ទូរស័ព្ទស្មាតហ្វូនកាន់តែច្រើន ដើម្បីទំនាក់ទំនង រៀនសូត្រ និងធ្វើអាជីវកម្ម។',
+                    'ប្រាសាទអង្គរវត្តត្រូវបានសាងសង់នៅសតវត្សរ៍ទី១២ ដោយព្រះបាទសូរ្យវរ្ម័នទី២។',
+                    'ម៉ោងប្រាំពីរព្រឹក ខ្ញុំទៅសាលារៀនជាមួយមិត្តភក្តិ ហើយម៉ោងប្រាំមួយល្ងាចទើបត្រឡប់មកផ្ទះវិញ។',
+                    'អ្នកខ្លះចូលចិត្តលេងកីឡាបាល់ទាត់ ខណៈអ្នកខ្លះទៀតចូលចិត្តអានសៀវភៅ។',
+                    'សូមអរគុណចំពោះការគាំទ្ររបស់លោកអ្នក ដែលជួយយើងឆ្ពោះទៅរកជោគជ័យ។',
+                    'សមាគមអាស៊ាន ត្រូវបានបង្កើតឡើងនៅឆ្នាំ១៩៦៧ ហើយកម្ពុជាបានចូលជាសមាជិកនៅឆ្នាំ១៩៩៩។',
+                    'បច្ចេកវិទ្យាព័ត៌មាន និងអ៊ីនធឺណិតបានផ្លាស់ប្តូរជីវិតរស់នៅរបស់មនុស្សជាច្រើន។',
+                    'ទីផ្សារអនឡាញកំពុងរីកចម្រើនយ៉ាងឆាប់រហ័ស នៅទូទាំងប្រទេស។',
+                    'ការចេះភាសាអង់គ្លេសជាជំនួយដ៏ធំក្នុងការស្វែងរកការងារ។',
+                    'អ្នកអាចធ្វើបានគ្រប់យ៉ាង ប្រសិនបើអ្នកមានការតាំងចិត្ត និងការអត់ធ្មត់។',
+                    'ទេសភាពនៅខេត្តកំពតមានភាពស្ងប់ស្ងាត់ និងស្រស់ស្អាតណាស់។',
+                    'ការថែរក្សាបរិស្ថានជាការទទួលខុសត្រូវរបស់យើងទាំងអស់គ្នា។',
+                    'សៀវភៅនេះមានតម្លៃ៥០០០រៀល ឬប្រហែលមួយដុល្លារ។'
+                ]
+            };
+
+            const LEVEL_KM = { easy: 'ងាយ', medium: 'មធ្យម', hard: 'ពិបាក' };
+            const LEVEL_EN = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+
+            /* =====================================================================
+               2. Khmer helpers
+               Khmer text is built from clusters: a base letter plus subscripts
+               (coeng + consonant), vowels and signs. We highlight whole clusters,
+               but score every code point, so one keystroke = one character.
+               ===================================================================== */
+            const COENG = 0x17D2;
+            const isMark = c => (c >= 0x17B4 && c <= 0x17D3) || c === 0x17DD;
+
+            function clusterRanges(cps, offset = 0) {
+                const out = [];
+                let i = 0;
+                while (i < cps.length) {
+                    let j = i + 1;
+                    while (j < cps.length) {
+                        const c = cps[j].codePointAt(0);
+                        const p = cps[j - 1].codePointAt(0);
+                        if (isMark(c) || p === COENG) j++; else break;
+                    }
+                    out.push([i + offset, j + offset]);
+                    i = j;
+                }
+                return out;
+            }
+
+            /* Marks inside one cluster can be typed in different orders and still look
+               identical. Put them in the standard order so a harmless difference is not
+               counted as a mistake: subscripts, register shifters, vowels, then signs. */
+            function markClass(c) {
+                if (c === 0x17C9 || c === 0x17CA) return 2;
+                if (c >= 0x17B6 && c <= 0x17C5) return 3;
+                return 4;
+            }
+            function canon(str) {
+                const cps = Array.from(str);
+                const out = [];
+                for (const [s, e] of clusterRanges(cps)) {
+                    if (e - s <= 2) { for (let k = s; k < e; k++) out.push(cps[k]); continue; }
+                    const units = [];
+                    let k = s + 1;
+                    while (k < e) {
+                        const c = cps[k].codePointAt(0);
+                        if (c === COENG && k + 1 < e) { units.push({ cls: 1, ch: [cps[k], cps[k + 1]], i: units.length }); k += 2; }
+                        else { units.push({ cls: markClass(c), ch: [cps[k]], i: units.length }); k++; }
+                    }
+                    units.sort((a, b) => a.cls - b.cls || a.i - b.i);
+                    out.push(cps[s]);
+                    for (const u of units) out.push(...u.ch);
+                }
+                return out.join('');
+            }
+
+            /* =====================================================================
+               3. Small utilities
+               ===================================================================== */
+            const $ = id => document.getElementById(id);
+            const store = {
+                get(k, d) { try { const v = localStorage.getItem('kmtt.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem('kmtt.' + k, JSON.stringify(v)); } catch (e) { } }
+            };
+            function bagOf(list) {
+                let bag = [];
+                return () => {
+                    if (!bag.length) {
+                        bag = list.slice();
+                        for (let i = bag.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            [bag[i], bag[j]] = [bag[j], bag[i]];
+                        }
+                    }
+                    return bag.pop();
+                };
+            }
+            const FONTS = {
+                noto: "'Noto Sans Khmer','Khmer UI','Leelawadee UI',sans-serif",
+                battambang: "'Battambang','Khmer UI','Leelawadee UI',sans-serif",
+                hanuman: "'Hanuman','Khmer UI','Leelawadee UI',serif"
+            };
+            const LH = 2.15;                       /* must match --lh in the CSS */
+
+            /* =====================================================================
+               4. State
+               ===================================================================== */
+            const el = {
+                passage: $('passage'), pwrap: $('pwrap'), veil: $('veil'), input: $('input'),
+                time: $('timeV'), wpm: $('wpmV'), cpm: $('cpmV'), acc: $('accV'), bar: $('bar'),
+                test: $('test'), result: $('result'), best: $('bestV'), hist: $('histBox')
+            };
+            const cfg = {
+                level: store.get('level', 'easy'),
+                duration: store.get('duration', 60),
+                size: store.get('size', window.innerWidth < 640 ? 24 : 30),
+                font: store.get('font', 'noto')
+            };
+            if (!LEVEL_KM[cfg.level]) cfg.level = 'easy';
+            if (![30, 60, 120].includes(cfg.duration)) cfg.duration = 60;
+
+            let target = [];      /* code points of the passage */
+            let ranges = [];      /* [start,end) of each cluster */
+            let spans = [];
+            let lastCls = [];
+            let typed = [];       /* code points typed so far */
+            let nextPiece = null;
+            let run = null;       /* per-attempt counters */
+
+            /* =====================================================================
+               5. Building the passage
+               ===================================================================== */
+            function makeGenerator() {
+                if (cfg.level === 'easy') {
+                    const w = bagOf(WORDS);
+                    return () => { const a = []; for (let i = 0; i < 8; i++) a.push(w()); return a.join(' '); };
+                }
+                return bagOf(SENTENCES[cfg.level]);
+            }
+
+            function appendText(text) {
+                const cps = Array.from(canon(text));
+                const offset = target.length;
+                const frag = document.createDocumentFragment();
+                for (const [s, e] of clusterRanges(cps, offset)) {
+                    const sp = document.createElement('span');
+                    sp.className = 'c';
+                    sp.textContent = cps.slice(s - offset, e - offset).join('');
+                    frag.appendChild(sp);
+                    spans.push(sp); ranges.push([s, e]); lastCls.push('c');
+                }
+                target.push(...cps);
+                el.passage.appendChild(frag);
+            }
+
+            function buildText() {
+                target = []; ranges = []; spans = []; lastCls = [];
+                el.passage.textContent = '';
+                nextPiece = makeGenerator();
+                const need = Math.max(240, cfg.duration * 7);
+                appendText(nextPiece());
+                while (target.length < need) appendText(' ' + nextPiece());
+            }
+            function extendIfNeeded() {
+                while (target.length - typed.length < 180) appendText(' ' + nextPiece());
+            }
+
+            /* =====================================================================
+               6. Painting
+               ===================================================================== */
+            function paint(showCursor = true) {
+                const n = typed.length;
+                let cur = -1;
+                for (let i = 0; i < ranges.length; i++) {
+                    const s = ranges[i][0], e = ranges[i][1];
+                    let cls = 'c';
+                    if (e <= n) {
+                        let ok = true;
+                        for (let k = s; k < e; k++) if (typed[k] !== target[k]) { ok = false; break; }
+                        cls += ok ? ' ok' : ' bad';
+                    } else if (s < n) {
+                        let ok = true;
+                        for (let k = s; k < n; k++) if (typed[k] !== target[k]) { ok = false; break; }
+                        cls += ok ? ' cur' : ' cur bad';
+                        cur = i;
+                    } else if (s === n) {
+                        cls += ' cur';
+                        cur = i;
+                    }
+                    if (!showCursor) cls = cls.replace(' cur', '');
+                    if (cls !== lastCls[i]) { spans[i].className = cls; lastCls[i] = cls; }
+                }
+                if (cur >= 0) {
+                    const lh = cfg.size * LH;
+                    const line = Math.round(spans[cur].offsetTop / lh);
+                    const want = Math.max(0, line - 1) * lh;
+                    if (Math.abs(el.passage.scrollTop - want) > 1) el.passage.scrollTop = want;
+                }
+            }
+
+            /* =====================================================================
+               7. Scoring
+               ===================================================================== */
+            function correctCount() {
+                let c = 0;
+                for (let i = 0; i < typed.length; i++) if (typed[i] === target[i]) c++;
+                return c;
+            }
+            function measure(seconds) {
+                const minutes = Math.max(seconds, 1) / 60;     /* avoid wild numbers in the first second */
+                const ok = correctCount();
+                return {
+                    ok,
+                    wrong: typed.length - ok,
+                    wpm: Math.round(ok / 5 / minutes),
+                    cpm: Math.round(ok / minutes),
+                    raw: Math.round(run.totalTyped / 5 / minutes),
+                    acc: run.totalTyped ? Math.round((1 - run.totalErrors / run.totalTyped) * 1000) / 10 : 100
+                };
+            }
+            function updateLive(seconds) {
+                const m = measure(seconds);
+                el.wpm.textContent = m.wpm;
+                el.cpm.textContent = m.cpm;
+                el.acc.textContent = (Number.isInteger(m.acc) ? m.acc : m.acc.toFixed(1)) + '%';
+            }
+
+            const RANKS = [
+                [50, 'អ្នកជំនាញ', 'Expert'],
+                [35, 'ល្អណាស់', 'Very good'],
+                [20, 'ល្អ', 'Good'],
+                [10, 'កំពុងរីកចម្រើន', 'Improving'],
+                [0, 'អ្នកចាប់ផ្តើម', 'Beginner']
+            ];
+            const rankOf = wpm => RANKS.find(r => wpm >= r[0]);
+
+            /* =====================================================================
+               8. Test lifecycle
+               ===================================================================== */
+            function tick() {
+                const elapsed = (performance.now() - run.t0) / 1000;
+                const left = Math.max(0, cfg.duration - elapsed);
+                el.time.textContent = Math.ceil(left);
+                el.bar.style.transform = 'scaleX(' + (left / cfg.duration) + ')';
+                updateLive(Math.min(elapsed, cfg.duration));
+                if (left <= 0) finish();
+            }
+
+            function resetRun() {
+                if (run && run.timer) clearInterval(run.timer);
+                run = { started: false, finished: false, t0: 0, timer: 0, totalTyped: 0, totalErrors: 0 };
+                typed = [];
+                el.input.value = '';
+                el.input.readOnly = false;
+                el.time.textContent = cfg.duration;
+                el.bar.style.transform = 'scaleX(1)';
+                el.wpm.textContent = '0'; el.cpm.textContent = '0'; el.acc.textContent = '100%';
+                el.test.hidden = false;
+                el.result.hidden = true;
+                el.passage.scrollTop = 0;
+                renderBest();
+            }
+
+            function newTest() {
+                resetRun();
+                buildText();
+                paint();
+                focusInput();
+            }
+            function restartSame() {
+                resetRun();
+                paint();
+                focusInput();
+            }
+            function focusInput() {
+                try { el.input.focus({ preventScroll: true }); } catch (e) { el.input.focus(); }
+            }
+
+            function onInput() {
+                if (!run || run.finished) return;
+                let v = el.input.value;
+                if (/[\u200B\uFEFF]/.test(v)) {                /* Shift+Space can insert an invisible space; ignore it */
+                    v = v.replace(/[\u200B\uFEFF]/g, '');
+                    el.input.value = v;
+                }
+                const next = Array.from(canon(v));
+                const before = typed.length;
+                typed = next;
+                if (!run.started && next.length) {
+                    run.started = true;
+                    run.t0 = performance.now();
+                    run.timer = setInterval(tick, 100);
+                }
+                for (let i = before; i < next.length; i++) {
+                    run.totalTyped++;
+                    if (next[i] !== target[i]) run.totalErrors++;
+                }
+                extendIfNeeded();
+                paint();
+                if (run.started) updateLive(Math.min((performance.now() - run.t0) / 1000, cfg.duration));
+            }
+
+            function finish() {
+                if (run.finished) return;
+                run.finished = true;
+                clearInterval(run.timer);
+                el.input.readOnly = true;
+                el.input.blur();
+                paint(false);
+                const m = measure(cfg.duration);
+                showResult(m);
+            }
+
+            /* =====================================================================
+               9. Results, best score, history
+               ===================================================================== */
+            const bestKey = () => cfg.level + '-' + cfg.duration;
+            function renderBest() {
+                const b = store.get('best', {})[bestKey()];
+                el.best.textContent = b ? b.wpm + ' WPM' : '-';
+            }
+
+            function showResult(m) {
+                const bests = store.get('best', {});
+                const prev = bests[bestKey()];
+                const isNew = m.ok > 0 && (!prev || m.wpm > prev.wpm);
+                if (isNew) { bests[bestKey()] = { wpm: m.wpm, acc: m.acc, ts: Date.now() }; store.set('best', bests); }
+
+                if (m.ok > 0) {
+                    const h = store.get('history', []);
+                    h.unshift({ ts: Date.now(), level: cfg.level, duration: cfg.duration, wpm: m.wpm, cpm: m.cpm, acc: m.acc });
+                    store.set('history', h.slice(0, 20));
+                }
+
+                const r = rankOf(m.wpm);
+                $('rWpm').textContent = m.wpm;
+                $('rRank').innerHTML = '';
+                $('rRank').append(r[1]);
+                const en = document.createElement('span'); en.lang = 'en'; en.textContent = r[2];
+                $('rRank').appendChild(en);
+                $('rNew').hidden = !isNew;
+                $('rAcc').textContent = m.acc + '%';
+                $('rCpm').textContent = m.cpm;
+                $('rRaw').textContent = m.raw;
+                $('rOk').textContent = m.ok;
+                $('rBad').textContent = m.wrong;
+                $('rMeta').textContent = LEVEL_KM[cfg.level] + ' ' + LEVEL_EN[cfg.level] + ', ' + cfg.duration + 's';
+                lastResult = { m, rank: r };
+
+                el.test.hidden = true;
+                el.result.hidden = false;
+                renderBest();
+                renderHistory();
+                $('btnAgain').focus();
+            }
+            let lastResult = null;
+
+            function renderHistory() {
+                const h = store.get('history', []);
+                el.hist.textContent = '';
+                if (!h.length) {
+                    const p = document.createElement('p');
+                    p.className = 'empty';
+                    p.textContent = 'មិនទាន់មានលទ្ធផលទេ។ No results yet.';
+                    el.hist.appendChild(p);
+                    return;
+                }
+                const t = document.createElement('table');
+                t.innerHTML = '<thead><tr><th>Date</th><th>Level</th><th class="n">Sec</th><th class="n">WPM</th><th class="n">CPM</th><th class="n">Accuracy</th></tr></thead>';
+                const body = document.createElement('tbody');
+                for (const x of h) {
+                    const tr = document.createElement('tr');
+                    const cells = [
+                        new Date(x.ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }),
+                        LEVEL_KM[x.level] + ' ' + LEVEL_EN[x.level], x.duration, x.wpm, x.cpm, x.acc + '%'
+                    ];
+                    cells.forEach((c, i) => {
+                        const td = document.createElement('td');
+                        if (i >= 2) td.className = 'n';
+                        td.textContent = c;
+                        tr.appendChild(td);
+                    });
+                    body.appendChild(tr);
+                }
+                t.appendChild(body);
+                el.hist.appendChild(t);
+                const clr = document.createElement('button');
+                clr.className = 'btn'; clr.type = 'button'; clr.style.marginTop = '10px';
+                clr.textContent = 'លុបប្រវត្តិ Clear history';
+                clr.addEventListener('click', () => {
+                    if (confirm('Clear all saved results on this device?')) {
+                        store.set('history', []); store.set('best', {});
+                        renderHistory(); renderBest();
+                    }
+                });
+                el.hist.appendChild(clr);
+            }
+
+            function copyResult() {
+                if (!lastResult) return;
+                const m = lastResult.m;
+                const text = 'តេស្តវាយអក្សរខ្មែរ (Khmer Typing Test)\n' +
+                    m.wpm + ' WPM, ' + m.cpm + ' CPM, ' + m.acc + '% accuracy\n' +
+                    LEVEL_KM[cfg.level] + ' (' + LEVEL_EN[cfg.level] + '), ' + cfg.duration + 's\n' + location.href;
+                const done = () => {
+                    const b = $('btnCopy'); const old = b.innerHTML;
+                    b.innerHTML = 'ចម្លងរួចរាល់! <span lang="en">Copied</span>';
+                    setTimeout(() => { b.innerHTML = old; }, 1600);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+                } else fallbackCopy(text, done);
+            }
+            function fallbackCopy(text, done) {
+                const ta = document.createElement('textarea');
+                ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); done(); } catch (e) { }
+                document.body.removeChild(ta);
+            }
+
+            /* =====================================================================
+               10. Settings and wiring
+               ===================================================================== */
+            function applySettings() {
+                document.documentElement.style.setProperty('--fs', cfg.size + 'px');
+                document.documentElement.style.setProperty('--typeface', FONTS[cfg.font] || FONTS.noto);
+                $('fontSel').value = cfg.font;
+                document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === cfg.level)));
+                document.querySelectorAll('[data-time]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.time === cfg.duration)));
+            }
+
+            document.querySelectorAll('[data-level]').forEach(b => b.addEventListener('click', () => {
+                cfg.level = b.dataset.level; store.set('level', cfg.level); applySettings(); newTest();
+            }));
+            document.querySelectorAll('[data-time]').forEach(b => b.addEventListener('click', () => {
+                cfg.duration = +b.dataset.time; store.set('duration', cfg.duration); applySettings(); newTest();
+            }));
+            $('fontSel').addEventListener('change', e => { cfg.font = e.target.value; store.set('font', cfg.font); applySettings(); paint(); });
+            $('fsMinus').addEventListener('click', () => { cfg.size = Math.max(18, cfg.size - 2); store.set('size', cfg.size); applySettings(); paint(); });
+            $('fsPlus').addEventListener('click', () => { cfg.size = Math.min(48, cfg.size + 2); store.set('size', cfg.size); applySettings(); paint(); });
+            $('themeBtn').addEventListener('click', () => {
+                const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                store.set('theme', next);
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'dark' ? '#0f1416' : '#dde2dd');
+            });
+
+            $('btnRestart').addEventListener('click', restartSame);
+            $('btnNew').addEventListener('click', newTest);
+            $('btnAgain').addEventListener('click', newTest);
+            $('btnCopy').addEventListener('click', copyResult);
+
+            /* typing box */
+            el.input.addEventListener('input', onInput);
+            el.input.addEventListener('beforeinput', e => {
+                if (/^(insertLineBreak|insertParagraph|insertFromPaste|insertFromDrop|insertFromYank)/.test(e.inputType)) e.preventDefault();
+            });
+            ['paste', 'drop', 'cut'].forEach(t => el.input.addEventListener(t, e => e.preventDefault()));
+            el.input.addEventListener('keydown', e => {
+                if (e.isComposing || e.keyCode === 229) return;
+                if (e.key === 'Enter' || ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'].includes(e.key)) e.preventDefault();
+            });
+            const caretToEnd = () => { const n = el.input.value.length; try { el.input.setSelectionRange(n, n); } catch (e) { } };
+            el.input.addEventListener('mouseup', caretToEnd);
+            el.input.addEventListener('select', caretToEnd);
+            el.input.addEventListener('focus', () => el.pwrap.classList.remove('off'));
+            el.input.addEventListener('blur', () => { if (!run || !run.finished) el.pwrap.classList.add('off'); });
+            el.passage.addEventListener('mousedown', e => { e.preventDefault(); focusInput(); });
+            el.veil.addEventListener('mousedown', e => { e.preventDefault(); focusInput(); });
+            el.veil.addEventListener('touchend', focusInput);
+
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') { e.preventDefault(); newTest(); }
+                else if (e.key === 'Enter' && run && run.finished && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); newTest(); }
+            });
+
+            /* go */
+            applySettings();
+            renderHistory();
+            newTest();
+
+            /* tiny hook so the logic can be tested without a browser */
+            window.__kmtt = { canon, clusterRanges, getState: () => ({ target, typed, run, cfg }) };
+        })();
+    </script>
+</body>
+
+</html>
