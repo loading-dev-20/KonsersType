@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Khmer Typing Test</title>
+    <title>តេស្តវាយអក្សរខ្មែរ | Khmer Typing Test</title>
     <meta name="description"
         content="Free Khmer typing speed test. Measure your WPM, CPM and accuracy while typing Khmer Unicode.">
     <meta name="theme-color" content="#dde2dd">
@@ -41,8 +41,12 @@
             --bad-soft: rgba(179, 48, 31, .14);
             --good: #1d7a4a;
             --relief: 0 1px 0 rgba(255, 255, 255, .75);
-            --fs: 30px;
-            --lh: 2.15;
+            --fs: 28px;
+            --lh: 2;
+            --lines: 3;
+            --ph: calc(var(--fs) * var(--lh) * var(--lines));
+            --kh: clamp(26px, calc((100vh - 410px - var(--ph)) / 5), 54px);
+            /* key height shrinks to fit the window */
             --ui: 'Instrument Sans', 'Noto Sans Khmer', 'Khmer UI', 'Leelawadee UI', system-ui, sans-serif;
             --title: 'Moul', 'Noto Sans Khmer', 'Khmer UI', serif;
             --typeface: 'Noto Sans Khmer', 'Khmer UI', 'Leelawadee UI', sans-serif;
@@ -68,6 +72,18 @@
 
         * {
             box-sizing: border-box
+        }
+
+        @supports (height:100dvh) {
+            :root {
+                --kh: clamp(26px, calc((100dvh - 410px - var(--ph)) / 5), 54px)
+            }
+        }
+
+        @media (max-height:700px) {
+            :root {
+                --lines: 2
+            }
         }
 
         [hidden] {
@@ -115,27 +131,34 @@
         }
 
         .wrap {
-            max-width: 980px;
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 22px 18px 56px
+            padding: 10px 20px 40px
         }
 
         /* header */
         .top {
             display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 18px;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 6px 18px;
             flex-wrap: wrap;
-            margin-bottom: 22px
+            margin-bottom: 6px
+        }
+
+        .top>div:first-child {
+            display: flex;
+            align-items: baseline;
+            gap: 4px 14px;
+            flex-wrap: wrap
         }
 
         h1 {
             margin: 0;
             font-family: var(--title);
             font-weight: 400;
-            font-size: clamp(20px, 3.4vw, 28px);
-            line-height: 1.9;
+            font-size: clamp(18px, 2.2vw, 23px);
+            line-height: 1.8;
             letter-spacing: 0
         }
 
@@ -158,14 +181,14 @@
             background: var(--slab);
             border: 1px solid var(--line);
             border-radius: var(--r);
-            height: 38px;
+            height: 34px;
             padding: 0 12px;
             cursor: pointer;
             line-height: 1.2;
         }
 
         .tools button.icon {
-            width: 38px;
+            width: 34px;
             padding: 0;
             display: grid;
             place-items: center
@@ -202,9 +225,9 @@
         .opts {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px 28px;
+            gap: 8px 26px;
             align-items: center;
-            margin-bottom: 14px
+            margin-bottom: 8px
         }
 
         .grp {
@@ -235,7 +258,7 @@
         .seg button {
             border: 0;
             background: transparent;
-            padding: 6px 14px;
+            padding: 3px 13px;
             cursor: pointer;
             line-height: 1.7;
             color: var(--faint);
@@ -280,7 +303,7 @@
             background: var(--slab);
             border: 1px solid var(--line);
             border-radius: var(--r);
-            padding: 20px 22px 22px;
+            padding: 12px 20px 14px;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
         }
 
@@ -295,11 +318,12 @@
         .clock {
             display: flex;
             align-items: baseline;
-            gap: 10px
+            gap: 4px 10px;
+            flex-wrap: wrap
         }
 
         .clock .num {
-            font-size: 56px;
+            font-size: 40px;
             line-height: 1;
             font-weight: 600;
             font-variant-numeric: tabular-nums;
@@ -324,7 +348,7 @@
 
         .live .v {
             display: block;
-            font-size: 26px;
+            font-size: 22px;
             font-weight: 600;
             line-height: 1.2;
             font-variant-numeric: tabular-nums
@@ -339,7 +363,7 @@
         .track {
             height: 3px;
             background: var(--line);
-            margin: 14px 0 16px;
+            margin: 8px 0 8px;
             border-radius: 2px;
             overflow: hidden
         }
@@ -365,7 +389,7 @@
             font-family: var(--typeface);
             font-size: var(--fs);
             line-height: var(--lh);
-            height: calc(var(--fs) * var(--lh) * 3);
+            height: var(--ph);
             white-space: pre-wrap;
             overflow-wrap: anywhere;
             transition: filter .15s, opacity .15s;
@@ -427,13 +451,13 @@
         .field {
             display: block;
             width: 100%;
-            margin-top: 14px;
-            height: 4.1em;
+            margin-top: 8px;
+            height: 52px;
             resize: none;
             font-family: var(--typeface);
-            font-size: 20px;
-            line-height: 1.85;
-            padding: 8px 14px;
+            font-size: 18px;
+            line-height: 1.8;
+            padding: 6px 14px;
             background: var(--bg);
             border: 1px solid var(--line);
             border-radius: var(--r);
@@ -452,20 +476,20 @@
 
         .bar {
             display: flex;
-            gap: 10px;
+            gap: 8px 10px;
             flex-wrap: wrap;
             align-items: center;
-            margin-top: 16px
+            margin-top: 8px
         }
 
         .btn {
             border: 1px solid var(--line);
             background: transparent;
             border-radius: var(--r);
-            padding: 7px 16px;
+            padding: 3px 14px;
             cursor: pointer;
             line-height: 1.7;
-            font-size: 15px;
+            font-size: 14px;
         }
 
         .btn:hover {
@@ -517,15 +541,23 @@
         }
 
         .kb {
-            margin-top: 16px
+            margin-top: 6px
+        }
+
+        .kbtop {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 4px 16px;
+            flex-wrap: wrap;
+            margin-bottom: 5px
         }
 
         .kbhint {
             display: flex;
             align-items: center;
             gap: 12px;
-            min-height: 48px;
-            margin-bottom: 8px;
+            min-height: 40px;
             font-size: 14px;
             color: var(--faint)
         }
@@ -538,33 +570,33 @@
         .kbglyph {
             display: inline-grid;
             place-items: center;
-            min-width: 44px;
-            min-height: 44px;
+            min-width: 40px;
+            min-height: 40px;
             padding: 0 10px;
             border-radius: var(--r);
             background: var(--accent);
             color: var(--accent-ink);
             font-family: var(--typeface);
-            font-size: 24px;
-            line-height: 1.7
+            font-size: 22px;
+            line-height: 1.6
         }
 
         .kbrows {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
             user-select: none;
             -webkit-user-select: none
         }
 
         .kbrow {
             display: flex;
-            gap: 5px
+            gap: 4px
         }
 
         .key {
             position: relative;
-            height: 54px;
+            height: var(--kh, 54px);
             min-width: 0;
             border: 1px solid var(--line);
             border-bottom: 3px solid var(--fc, var(--line));
@@ -578,28 +610,28 @@
         .key .un {
             position: absolute;
             left: 50%;
-            bottom: 4px;
+            bottom: 2px;
             transform: translateX(-50%);
-            font-size: 20px;
+            font-size: clamp(13px, calc(var(--kh) * .4), 20px);
             line-height: 1.35;
             white-space: nowrap
         }
 
         .key .sh {
             position: absolute;
-            right: 6px;
-            top: 2px;
-            font-size: 13px;
+            right: 5px;
+            top: 1px;
+            font-size: clamp(10px, calc(var(--kh) * .26), 13px);
             line-height: 1.3;
             color: var(--faint)
         }
 
         .key .lat {
             position: absolute;
-            left: 6px;
-            top: 3px;
+            left: 5px;
+            top: 2px;
             font-family: var(--ui);
-            font-size: 10px;
+            font-size: clamp(8px, calc(var(--kh) * .2), 10px);
             line-height: 1.3;
             color: var(--faint)
         }
@@ -613,7 +645,7 @@
             left: 7px;
             transform: none;
             font-family: var(--ui);
-            font-size: 17px
+            font-size: clamp(13px, calc(var(--kh) * .36), 17px)
         }
 
         .key.en.letter .un {
@@ -667,11 +699,19 @@
 
         .kbleg {
             display: flex;
-            gap: 6px 14px;
-            flex-wrap: wrap;
-            margin-top: 10px;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1px;
             font-size: 12px;
+            line-height: 1.5;
             color: var(--faint)
+        }
+
+        .kbleg div {
+            display: flex;
+            gap: 0 12px;
+            flex-wrap: wrap;
+            justify-content: flex-end
         }
 
         .kbleg i {
@@ -684,12 +724,87 @@
             background: var(--fc)
         }
 
+        @media (max-width:1100px) {
+            .seg i {
+                display: none
+            }
+        }
+
+        @media (max-width:1000px) {
+
+            .ready span,
+            .tip span,
+            .lbl span[lang="en"] {
+                display: none
+            }
+        }
+
         @media (max-width:760px) {
 
             .kb,
             #btnKb {
                 display: none
             }
+        }
+
+        /* calm start: the page chrome fades while you type, and returns when the mouse moves */
+        .chrome {
+            transition: opacity .3s
+        }
+
+        body.typing .chrome {
+            opacity: .12
+        }
+
+        .ready {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px
+        }
+
+        .ready i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse 1.4s ease-in-out infinite
+        }
+
+        .ready span {
+            color: var(--faint)
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: .25;
+                transform: scale(.7)
+            }
+        }
+
+        .alert {
+            position: absolute;
+            z-index: 3;
+            left: 0;
+            right: 0;
+            top: 0;
+            padding: 10px 14px;
+            border: 1px solid var(--bad);
+            border-radius: var(--r);
+            background: var(--slab);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, .2);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .alert b {
+            display: block;
+            font-size: 16px;
+            color: var(--bad)
+        }
+
+        .alert span {
+            color: var(--faint)
         }
 
         /* results */
@@ -855,7 +970,21 @@
             }
 
             .live {
-                gap: 18px
+                gap: 8px;
+                width: 100%;
+                justify-content: space-between
+            }
+
+            .live div {
+                text-align: left
+            }
+
+            .live .k {
+                font-size: 11px
+            }
+
+            .live .k span[lang="en"] {
+                display: none
             }
 
             .clock .num {
@@ -865,7 +994,8 @@
 
         @media (prefers-reduced-motion:reduce) {
             * {
-                transition: none !important
+                transition: none !important;
+                animation: none !important
             }
         }
     </style>
@@ -875,11 +1005,12 @@
     <div class="flag" aria-hidden="true"></div>
     <div class="wrap">
 
-        <header class="top">
+        <header class="top chrome">
             <div>
                 <h1>តេស្តវាយអក្សរខ្មែរ</h1>
                 <p class="sub" lang="en">Khmer Typing Test</p>
             </div>
+            <div class="best"><b>ល្អបំផុត</b> <span lang="en">Best</span> <b id="bestV">-</b></div>
             <div class="tools">
                 <label><span class="sr">Typeface</span>
                     <select id="fontSel">
@@ -904,7 +1035,7 @@
             </div>
         </header>
 
-        <section class="opts" aria-label="Test settings">
+        <section class="opts chrome" aria-label="Test settings">
             <div class="grp">
                 <span class="lbl"><b>ភាសា</b> <span lang="en">Language</span></span>
                 <div class="seg" role="group" aria-label="Typing language">
@@ -928,7 +1059,6 @@
                     <button type="button" data-time="120">120</button>
                 </div>
             </div>
-            <div class="best"><b>ល្អបំផុត</b> <span lang="en">Best</span> <b id="bestV">-</b></div>
         </section>
 
         <main class="slab">
@@ -939,6 +1069,8 @@
                     <div class="clock">
                         <span class="num" id="timeV">60</span>
                         <span class="u"><b>វិនាទី</b> <span lang="en">sec</span></span>
+                        <span class="ready" id="ready"><i></i><b>ចាប់ផ្តើមវាយ</b> <span lang="en">Press any key. The
+                                timer starts on your first key.</span></span>
                     </div>
                     <div class="live" aria-hidden="true">
                         <div><span class="v" id="wpmV">0</span><span class="k"><b>ល្បឿន</b> WPM</span></div>
@@ -951,23 +1083,26 @@
 
                 <div class="pwrap off" id="pwrap">
                     <div class="passage" id="passage" lang="km"></div>
-                    <div class="veil" id="veil">ចុចទីនេះ ដើម្បីចាប់ផ្តើមវាយ<span lang="en">Click here to start
-                            typing</span></div>
+                    <div class="veil" id="veil">ចុចទីនេះ ដើម្បីចាប់ផ្តើមវាយ<span lang="en">Click here or press any key
+                            to start typing</span></div>
+                    <div class="alert" id="alert" role="alert" hidden></div>
                 </div>
 
                 <label class="sr" for="input">Type the text shown above</label>
-                <textarea id="input" class="field" lang="km" rows="2" placeholder="វាយនៅទីនេះ... (Type here)"
+                <textarea id="input" class="field" lang="km" rows="1" placeholder="វាយនៅទីនេះ... (Type here)"
                     autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
 
                 <div class="kb" id="kb">
-                    <div class="kbhint" id="kbHint" aria-hidden="true"></div>
-                    <div class="kbrows" id="kbRows" aria-hidden="true"></div>
-                    <div class="kbleg" lang="en" aria-hidden="true">
-                        <span><i data-f="p"></i>pinky</span><span><i data-f="r"></i>ring</span><span><i
-                                data-f="m"></i>middle</span><span><i data-f="i"></i>index</span><span><i
-                                data-f="t"></i>thumb</span>
-                        <span id="kbNote"></span>
+                    <div class="kbtop">
+                        <div class="kbhint" id="kbHint" aria-hidden="true"></div>
+                        <div class="kbleg" lang="en" aria-hidden="true">
+                            <div><span><i data-f="p"></i>pinky</span><span><i data-f="r"></i>ring</span><span><i
+                                        data-f="m"></i>middle</span><span><i data-f="i"></i>index</span><span><i
+                                        data-f="t"></i>thumb</span></div>
+                            <div id="kbNote"></div>
+                        </div>
                     </div>
+                    <div class="kbrows" id="kbRows" aria-hidden="true"></div>
                 </div>
 
                 <div class="bar">
@@ -976,11 +1111,10 @@
                     <button class="btn" id="btnNew" type="button">អត្ថបទថ្មី <span lang="en">New text</span></button>
                     <button class="btn" id="btnKb" type="button" aria-pressed="true">ក្តារចុច <span
                             lang="en">Keyboard</span></button>
-                    <div class="tip" id="tipKm"><b>ដូរក្តារចុចទៅភាសាខ្មែរ មុនចាប់ផ្តើម</b><br><span lang="en">Switch
-                            your keyboard to Khmer first (Windows: Win + Space, macOS: Ctrl + Space). Esc gives new
-                            text.</span></div>
+                    <div class="tip" id="tipKm"><b>ដូរក្តារចុចទៅភាសាខ្មែរ មុនចាប់ផ្តើម</b><br><span lang="en">Win +
+                            Space (Windows) or Ctrl + Space (macOS) switches keyboard. Esc gives new text.</span></div>
                     <div class="tip" id="tipEn" lang="en" hidden>Switch your keyboard to English first. Type exactly
-                        what you see, including capital letters and punctuation. Esc gives new text.</div>
+                        what you see, capitals and punctuation included. Esc gives new text.</div>
                 </div>
             </div>
 
@@ -1032,12 +1166,12 @@
             </div>
         </main>
 
-        <details class="hist">
+        <details class="hist chrome">
             <summary>ប្រវត្តិ <span lang="en">History on this device</span></summary>
             <div id="histBox"></div>
         </details>
 
-        <div class="note">
+        <div class="note chrome">
             <p id="noteKm">ភាសាខ្មែរមិនដកឃ្លារវាងពាក្យទេ ដូច្នេះ WPM គណនាដោយ ៥ តួអក្សរ = ១ ពាក្យ។</p>
             <p lang="en">WPM = (correct characters ÷ 5) ÷ minutes, the same rule for Khmer and English (Khmer has no
                 spaces between words, so characters are counted). CPM is correct characters per minute. Accuracy counts
@@ -1214,7 +1348,7 @@
                 battambang: "'Battambang','Khmer UI','Leelawadee UI',sans-serif",
                 hanuman: "'Hanuman','Khmer UI','Leelawadee UI',serif"
             };
-            const lhRatio = () => (cfg.lang === 'en' ? 1.8 : 2.15);   /* line height, kept in step with --lh in applySettings */
+            const lhRatio = () => (cfg.lang === 'en' ? 1.75 : 2);   /* line height, kept in step with --lh in applySettings */
             const LANG_LABEL = { km: 'ខ្មែរ Khmer', en: 'English' };
 
             /* =====================================================================
@@ -1230,7 +1364,7 @@
                 kb: store.get('kb', true) !== false,
                 level: store.get('level', 'easy'),
                 duration: store.get('duration', 60),
-                size: store.get('size', window.innerWidth < 640 ? 24 : 30),
+                size: store.get('size', window.innerWidth < 640 ? 24 : (window.innerHeight < 740 ? 22 : window.innerHeight < 860 ? 25 : 28)),
                 font: store.get('font', 'noto')
             };
             if (cfg.lang !== 'km' && cfg.lang !== 'en') cfg.lang = 'km';
@@ -1385,6 +1519,9 @@
                 typed = [];
                 el.input.value = '';
                 el.input.readOnly = false;
+                document.body.classList.remove('typing');
+                $('ready').hidden = false;
+                hideAlert();
                 el.time.textContent = cfg.duration;
                 el.bar.style.transform = 'scaleX(1)';
                 el.wpm.textContent = '0'; el.cpm.textContent = '0'; el.acc.textContent = '100%';
@@ -1416,6 +1553,13 @@
                     v = v.replace(/[\u200B\uFEFF]/g, '');
                     el.input.value = v;
                 }
+                if (!run.started && wrongKeyboard(v)) {          /* wrong keyboard language: do not start the clock */
+                    el.input.value = '';
+                    typed = [];
+                    showAlert();
+                    paint();
+                    return;
+                }
                 const next = Array.from(canon(v));
                 const before = typed.length;
                 typed = next;
@@ -1423,7 +1567,10 @@
                     run.started = true;
                     run.t0 = performance.now();
                     run.timer = setInterval(tick, 100);
+                    hideAlert();
+                    $('ready').hidden = true;
                 }
+                if (run.started) document.body.classList.add('typing');
                 for (let i = before; i < next.length; i++) {
                     run.totalTyped++;
                     if (next[i] !== target[i]) run.totalErrors++;
@@ -1438,6 +1585,7 @@
                 run.finished = true;
                 clearInterval(run.timer);
                 el.input.readOnly = true;
+                document.body.classList.remove('typing');
                 el.input.blur();
                 paint(false);
                 const m = measure(cfg.duration);
@@ -1576,7 +1724,7 @@
                 $('btnKb').setAttribute('aria-pressed', String(cfg.kb));
                 $('kbNote').textContent = en
                     ? 'US QWERTY layout'
-                    : 'Khmer NiDA layout. Top right: with Shift. Corner letter: the English key.';
+                    : 'NiDA layout. Top right = with Shift.';
                 buildKeyboard();
                 document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === cfg.level)));
                 document.querySelectorAll('[data-time]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.time === cfg.duration)));
@@ -1628,6 +1776,11 @@
             document.addEventListener('keydown', e => {
                 if (e.key === 'Escape') { e.preventDefault(); newTest(); }
                 else if (e.key === 'Enter' && run && run.finished && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); newTest(); }
+                else if (run && !run.finished && !el.test.hidden && document.activeElement !== el.input &&
+                    !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY)$/.test(e.target.tagName) &&
+                    (e.key.length === 1 || e.key === 'Process' || e.keyCode === 229)) {
+                    focusInput();                                   /* press any key to start typing */
+                }
             });
 
             /* =====================================================================
@@ -1770,6 +1923,39 @@
                     if (sk) { sk.classList.add('next'); kbLit.push(sk); }
                 }
             }
+
+            /* a wrong keyboard language is the most common bad start, so catch it before the clock runs */
+            let alertTimer = 0;
+            function wrongKeyboard(v) {
+                return cfg.lang === 'km' ? /[A-Za-z]/.test(v) : /[\u1780-\u17FF]/.test(v);
+            }
+            function showAlert() {
+                const en = cfg.lang === 'en';
+                const a = $('alert');
+                a.textContent = '';
+                const b = document.createElement('b');
+                b.textContent = en ? 'សូមដូរក្តារចុចទៅភាសាអង់គ្លេស' : 'សូមដូរក្តារចុចទៅភាសាខ្មែរ';
+                const s = document.createElement('span');
+                s.lang = 'en';
+                s.textContent = en
+                    ? 'Your keyboard is typing Khmer. Switch to English (Windows: Win + Space, macOS: Ctrl + Space), then start again.'
+                    : 'Your keyboard is typing English letters. Switch to Khmer (Windows: Win + Space, macOS: Ctrl + Space), then start again.';
+                a.append(b, s);
+                a.hidden = false;
+                clearTimeout(alertTimer);
+                alertTimer = setTimeout(hideAlert, 9000);
+            }
+            function hideAlert() { clearTimeout(alertTimer); $('alert').hidden = true; }
+
+            /* moving the mouse brings the page back; typing fades it again */
+            let mouseAt = [0, 0];
+            document.addEventListener('mousemove', e => {
+                if (!document.body.classList.contains('typing')) { mouseAt = [e.clientX, e.clientY]; return; }
+                if (Math.abs(e.clientX - mouseAt[0]) + Math.abs(e.clientY - mouseAt[1]) > 24) {
+                    document.body.classList.remove('typing');
+                    mouseAt = [e.clientX, e.clientY];
+                }
+            });
 
             /* keys light up as they are pressed (uses the physical key position, so it works with any OS layout) */
             el.input.addEventListener('keydown', e => { const k = kbKeys[e.code]; if (k) k.classList.add('down'); });
