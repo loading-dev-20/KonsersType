@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Khmer Typing Test</title>
+    <title>តេស្តវាយអក្សរខ្មែរ | Khmer Typing Test</title>
     <meta name="description"
         content="Free Khmer typing speed test. Measure your WPM, CPM and accuracy while typing Khmer Unicode.">
     <meta name="theme-color" content="#dde2dd">
@@ -399,6 +399,10 @@
             opacity: .55
         }
 
+        .passage[lang="en"] {
+            letter-spacing: .015em
+        }
+
         .pwrap .veil {
             display: none;
             position: absolute;
@@ -701,6 +705,13 @@
 
         <section class="opts" aria-label="Test settings">
             <div class="grp">
+                <span class="lbl"><b>ភាសា</b> <span lang="en">Language</span></span>
+                <div class="seg" role="group" aria-label="Typing language">
+                    <button type="button" data-lang="km">ខ្មែរ<i lang="en">Khmer</i></button>
+                    <button type="button" data-lang="en" lang="en">English</button>
+                </div>
+            </div>
+            <div class="grp">
                 <span class="lbl"><b>កម្រិត</b> <span lang="en">Level</span></span>
                 <div class="seg" role="group" aria-label="Level">
                     <button type="button" data-level="easy">ងាយ<i lang="en">Easy</i></button>
@@ -751,8 +762,11 @@
                     <button class="btn" id="btnRestart" type="button">ចាប់ផ្តើមឡើងវិញ <span
                             lang="en">Restart</span></button>
                     <button class="btn" id="btnNew" type="button">អត្ថបទថ្មី <span lang="en">New text</span></button>
-                    <div class="tip"><b>ដូរក្តារចុចទៅភាសាខ្មែរ មុនចាប់ផ្តើម</b><br><span lang="en">Switch your keyboard
-                            to Khmer first (Windows: Win + Space, macOS: Ctrl + Space). Esc gives new text.</span></div>
+                    <div class="tip" id="tipKm"><b>ដូរក្តារចុចទៅភាសាខ្មែរ មុនចាប់ផ្តើម</b><br><span lang="en">Switch
+                            your keyboard to Khmer first (Windows: Win + Space, macOS: Ctrl + Space). Esc gives new
+                            text.</span></div>
+                    <div class="tip" id="tipEn" lang="en" hidden>Switch your keyboard to English first. Type exactly
+                        what you see, including capital letters and punctuation. Esc gives new text.</div>
                 </div>
             </div>
 
@@ -786,6 +800,10 @@
                             <dd id="rBad"></dd>
                         </div>
                         <div>
+                            <dt>ភាសា <span lang="en">Language</span></dt>
+                            <dd id="rLang"></dd>
+                        </div>
+                        <div>
                             <dt>កម្រិត និងរយៈពេល <span lang="en">Level and time</span></dt>
                             <dd id="rMeta"></dd>
                         </div>
@@ -806,10 +824,10 @@
         </details>
 
         <div class="note">
-            <p>ភាសាខ្មែរមិនដកឃ្លារវាងពាក្យទេ ដូច្នេះ WPM គណនាដោយ ៥ តួអក្សរ = ១ ពាក្យ។</p>
-            <p lang="en">Khmer has no spaces between words, so WPM = (correct characters ÷ 5) ÷ minutes. CPM is correct
-                characters per minute. Accuracy counts every key you pressed, including ones you later fixed. Results
-                are saved only in this browser.</p>
+            <p id="noteKm">ភាសាខ្មែរមិនដកឃ្លារវាងពាក្យទេ ដូច្នេះ WPM គណនាដោយ ៥ តួអក្សរ = ១ ពាក្យ។</p>
+            <p lang="en">WPM = (correct characters ÷ 5) ÷ minutes, the same rule for Khmer and English (Khmer has no
+                spaces between words, so characters are counted). CPM is correct characters per minute. Accuracy counts
+                every key you pressed, including ones you later fixed. Results are saved only in this browser.</p>
         </div>
     </div>
 
@@ -863,6 +881,41 @@
                     'ទេសភាពនៅខេត្តកំពតមានភាពស្ងប់ស្ងាត់ និងស្រស់ស្អាតណាស់។',
                     'ការថែរក្សាបរិស្ថានជាការទទួលខុសត្រូវរបស់យើងទាំងអស់គ្នា។',
                     'សៀវភៅនេះមានតម្លៃ៥០០០រៀល ឬប្រហែលមួយដុល្លារ។'
+                ]
+            };
+
+            const EN_WORDS = `the be to of and a in that have it for not on with he as you do at this but his by from they we say her she or an will my one all would there their what so up out if about who get which go me when make can like time no just him know take people into year your good some could them see other than then now look only come its over think also back after use two how our work first well way even new want because any these give day most us practice keyboard speed typing finger screen school friend river mountain coffee morning simple learn focus steady rhythm accuracy smile garden window travel music`.split(/\s+/);
+
+            const EN_SENTENCES = {
+                medium: [
+                    `The quick brown fox jumps over the lazy dog.`,
+                    `Practice every day and your typing will get faster.`,
+                    `Cambodia is a beautiful country with a long and rich history.`,
+                    `Angkor Wat is the largest religious monument in the world.`,
+                    `The Mekong River flows through six countries in Asia.`,
+                    `She sells fresh fruit at the market every morning.`,
+                    `Good habits take time to build, but they last a lifetime.`,
+                    `Please keep your eyes on the screen and relax your hands.`,
+                    `My friends and I play football after school on Fridays.`,
+                    `A warm cup of coffee makes the morning feel easier.`,
+                    `Learning to type well is a skill that helps in every job.`,
+                    `The teacher asked the students to open their books.`,
+                    `Rain fell softly on the roof while we studied together.`,
+                    `Accuracy matters more than speed when you are just starting.`,
+                    `Technology changes quickly, so we must keep learning.`,
+                    `The river was calm and the sky was full of stars.`
+                ],
+                hard: [
+                    `In 2026, our team shipped 3 new features, fixed 24 bugs, and wrote 112 tests.`,
+                    `"Slow is smooth, and smooth is fast," the coach told us before the race.`,
+                    `Please send the report to admin@example.com by 5:30 p.m. on Friday, December 25th.`,
+                    `The workshop costs $45.50 per person; however, students receive a 20% discount.`,
+                    `Whether you're debugging code or writing an essay, clear thinking comes first.`,
+                    `Version 2.0 introduces dark mode, faster search, and improved offline support!`,
+                    `Is it better to type quickly with mistakes, or slowly without any? Aim for both.`,
+                    `Phnom Penh, Siem Reap, and Battambang are popular destinations (especially in November).`,
+                    `He packed his bag: two notebooks, a laptop, a charger, and one very old pen.`,
+                    `To succeed in a global economy, you need curiosity, discipline, and a willingness to adapt.`
                 ]
             };
 
@@ -947,7 +1000,8 @@
                 battambang: "'Battambang','Khmer UI','Leelawadee UI',sans-serif",
                 hanuman: "'Hanuman','Khmer UI','Leelawadee UI',serif"
             };
-            const LH = 2.15;                       /* must match --lh in the CSS */
+            const lhRatio = () => (cfg.lang === 'en' ? 1.8 : 2.15);   /* line height, kept in step with --lh in applySettings */
+            const LANG_LABEL = { km: 'ខ្មែរ Khmer', en: 'English' };
 
             /* =====================================================================
                4. State
@@ -958,11 +1012,13 @@
                 test: $('test'), result: $('result'), best: $('bestV'), hist: $('histBox')
             };
             const cfg = {
+                lang: store.get('lang', 'km'),
                 level: store.get('level', 'easy'),
                 duration: store.get('duration', 60),
                 size: store.get('size', window.innerWidth < 640 ? 24 : 30),
                 font: store.get('font', 'noto')
             };
+            if (cfg.lang !== 'km' && cfg.lang !== 'en') cfg.lang = 'km';
             if (!LEVEL_KM[cfg.level]) cfg.level = 'easy';
             if (![30, 60, 120].includes(cfg.duration)) cfg.duration = 60;
 
@@ -978,6 +1034,13 @@
                5. Building the passage
                ===================================================================== */
             function makeGenerator() {
+                if (cfg.lang === 'en') {
+                    if (cfg.level === 'easy') {
+                        const w = bagOf(EN_WORDS);
+                        return () => { const a = []; for (let i = 0; i < 10; i++) a.push(w()); return a.join(' '); };
+                    }
+                    return bagOf(EN_SENTENCES[cfg.level]);
+                }
                 if (cfg.level === 'easy') {
                     const w = bagOf(WORDS);
                     return () => { const a = []; for (let i = 0; i < 8; i++) a.push(w()); return a.join(' '); };
@@ -1038,7 +1101,7 @@
                     if (cls !== lastCls[i]) { spans[i].className = cls; lastCls[i] = cls; }
                 }
                 if (cur >= 0) {
-                    const lh = cfg.size * LH;
+                    const lh = cfg.size * lhRatio();
                     const line = Math.round(spans[cur].offsetTop / lh);
                     const want = Math.max(0, line - 1) * lh;
                     if (Math.abs(el.passage.scrollTop - want) > 1) el.passage.scrollTop = want;
@@ -1079,7 +1142,14 @@
                 [10, 'កំពុងរីកចម្រើន', 'Improving'],
                 [0, 'អ្នកចាប់ផ្តើម', 'Beginner']
             ];
-            const rankOf = wpm => RANKS.find(r => wpm >= r[0]);
+            const RANKS_EN = [
+                [80, 'អ្នកជំនាញ', 'Expert'],
+                [60, 'ល្អណាស់', 'Very good'],
+                [40, 'ល្អ', 'Good'],
+                [20, 'កំពុងរីកចម្រើន', 'Improving'],
+                [0, 'អ្នកចាប់ផ្តើម', 'Beginner']
+            ];
+            const rankOf = wpm => (cfg.lang === 'en' ? RANKS_EN : RANKS).find(r => wpm >= r[0]);
 
             /* =====================================================================
                8. Test lifecycle
@@ -1161,7 +1231,7 @@
             /* =====================================================================
                9. Results, best score, history
                ===================================================================== */
-            const bestKey = () => cfg.level + '-' + cfg.duration;
+            const bestKey = () => (cfg.lang === 'en' ? 'en-' : '') + cfg.level + '-' + cfg.duration;
             function renderBest() {
                 const b = store.get('best', {})[bestKey()];
                 el.best.textContent = b ? b.wpm + ' WPM' : '-';
@@ -1175,7 +1245,7 @@
 
                 if (m.ok > 0) {
                     const h = store.get('history', []);
-                    h.unshift({ ts: Date.now(), level: cfg.level, duration: cfg.duration, wpm: m.wpm, cpm: m.cpm, acc: m.acc });
+                    h.unshift({ ts: Date.now(), lang: cfg.lang, level: cfg.level, duration: cfg.duration, wpm: m.wpm, cpm: m.cpm, acc: m.acc });
                     store.set('history', h.slice(0, 20));
                 }
 
@@ -1191,6 +1261,7 @@
                 $('rRaw').textContent = m.raw;
                 $('rOk').textContent = m.ok;
                 $('rBad').textContent = m.wrong;
+                $('rLang').textContent = LANG_LABEL[cfg.lang];
                 $('rMeta').textContent = LEVEL_KM[cfg.level] + ' ' + LEVEL_EN[cfg.level] + ', ' + cfg.duration + 's';
                 lastResult = { m, rank: r };
 
@@ -1213,17 +1284,18 @@
                     return;
                 }
                 const t = document.createElement('table');
-                t.innerHTML = '<thead><tr><th>Date</th><th>Level</th><th class="n">Sec</th><th class="n">WPM</th><th class="n">CPM</th><th class="n">Accuracy</th></tr></thead>';
+                t.innerHTML = '<thead><tr><th>Date</th><th>Language</th><th>Level</th><th class="n">Sec</th><th class="n">WPM</th><th class="n">CPM</th><th class="n">Accuracy</th></tr></thead>';
                 const body = document.createElement('tbody');
                 for (const x of h) {
                     const tr = document.createElement('tr');
                     const cells = [
                         new Date(x.ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }),
+                        x.lang === 'en' ? 'English' : 'Khmer',
                         LEVEL_KM[x.level] + ' ' + LEVEL_EN[x.level], x.duration, x.wpm, x.cpm, x.acc + '%'
                     ];
                     cells.forEach((c, i) => {
                         const td = document.createElement('td');
-                        if (i >= 2) td.className = 'n';
+                        if (i >= 3) td.className = 'n';
                         td.textContent = c;
                         tr.appendChild(td);
                     });
@@ -1246,7 +1318,7 @@
             function copyResult() {
                 if (!lastResult) return;
                 const m = lastResult.m;
-                const text = 'តេស្តវាយអក្សរខ្មែរ (Khmer Typing Test)\n' +
+                const text = (cfg.lang === 'en' ? 'Typing Test (English)' : 'តេស្តវាយអក្សរខ្មែរ (Khmer Typing Test)') + '\n' +
                     m.wpm + ' WPM, ' + m.cpm + ' CPM, ' + m.acc + '% accuracy\n' +
                     LEVEL_KM[cfg.level] + ' (' + LEVEL_EN[cfg.level] + '), ' + cfg.duration + 's\n' + location.href;
                 const done = () => {
@@ -1270,13 +1342,27 @@
                10. Settings and wiring
                ===================================================================== */
             function applySettings() {
-                document.documentElement.style.setProperty('--fs', cfg.size + 'px');
-                document.documentElement.style.setProperty('--typeface', FONTS[cfg.font] || FONTS.noto);
+                const en = cfg.lang === 'en';
+                const root = document.documentElement.style;
+                root.setProperty('--fs', cfg.size + 'px');
+                root.setProperty('--lh', lhRatio());
+                root.setProperty('--typeface', en ? "'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif" : (FONTS[cfg.font] || FONTS.noto));
                 $('fontSel').value = cfg.font;
+                $('fontSel').closest('label').hidden = en;       /* the Khmer typeface choice only matters for Khmer */
+                el.passage.lang = en ? 'en' : 'km';
+                el.input.lang = en ? 'en' : 'km';
+                el.input.placeholder = en ? 'Type here...' : 'វាយនៅទីនេះ... (Type here)';
+                $('tipKm').hidden = en;
+                $('tipEn').hidden = !en;
+                $('noteKm').hidden = en;
+                document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === cfg.lang)));
                 document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === cfg.level)));
                 document.querySelectorAll('[data-time]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.time === cfg.duration)));
             }
 
+            document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+                cfg.lang = b.dataset.lang; store.set('lang', cfg.lang); applySettings(); newTest();
+            }));
             document.querySelectorAll('[data-level]').forEach(b => b.addEventListener('click', () => {
                 cfg.level = b.dataset.level; store.set('level', cfg.level); applySettings(); newTest();
             }));
